@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>父母東北之旅 5/24–5/31</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans TC','Helvetica Neue','PingFang TC','Microsoft JhengHei',sans-serif;background:#F7F7F5;color:#1a1a1a;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* HERO */
+.hero{background:linear-gradient(145deg,#1a3650 0%,#24567a 45%,#2e7da8 100%);color:#fff;padding:44px 20px 28px;text-align:center;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;top:-60%;right:-20%;width:80%;height:160%;background:radial-gradient(circle,rgba(255,255,255,0.04) 0%,transparent 70%);pointer-events:none}
+.hero-sub{font-size:10px;font-weight:700;letter-spacing:4px;opacity:0.4;margin-bottom:8px;text-transform:uppercase}
+.hero h1{font-size:28px;font-weight:900;letter-spacing:1px;margin-bottom:4px}
+.hero-route{font-size:13px;opacity:0.55;margin-bottom:18px}
+.flights{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:400px;margin:0 auto}
+.flight-card{flex:1;min-width:140px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:10px 14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.flight-card .label{font-size:10px;opacity:0.5;margin-bottom:2px}
+.flight-card .code{font-size:16px;font-weight:800}
+.flight-card .route{font-size:11px;opacity:0.6;margin-top:1px}
+
+/* STICKY NAV */
+.day-nav{position:sticky;top:0;z-index:200;background:rgba(247,247,245,0.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,0.06);padding:8px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.day-nav::-webkit-scrollbar{display:none}
+.day-nav-inner{display:flex;gap:4px;padding:0 10px;min-width:max-content;margin:0 auto;justify-content:center}
+.day-btn{display:flex;flex-direction:column;align-items:center;padding:6px 13px;border-radius:12px;border:none;cursor:pointer;background:transparent;color:#999;transition:all 0.2s;min-width:58px;font-family:inherit}
+.day-btn.active{color:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
+.day-btn .icon{font-size:17px;line-height:1.2}
+.day-btn .date{font-size:13px;font-weight:800;margin-top:1px}
+.day-btn .wd{font-size:9px;font-weight:500;opacity:0.75}
+
+/* CONTENT */
+.content{max-width:600px;margin:0 auto;padding:16px 12px 60px}
+
+/* DAY CARD */
+.day-card{margin-bottom:10px;scroll-margin-top:72px}
+.day-header{width:100%;display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:14px;border:1.5px solid #e2e2e0;cursor:pointer;background:#fff;transition:all 0.2s;box-shadow:0 1px 2px rgba(0,0,0,0.03);position:relative;overflow:hidden;-webkit-appearance:none;appearance:none;text-align:left;font-family:inherit}
+.day-header.open{border:none;border-radius:14px 14px 0 0;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,0.12)}
+.day-header .emoji{font-size:28px;flex-shrink:0}
+.day-header .info{flex:1;min-width:0}
+.day-header .meta{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700}
+.day-header .meta .weather{font-weight:500;font-size:11px}
+.day-header .title{font-size:17px;font-weight:800;margin:1px 0}
+.day-header .sub{font-size:12px;opacity:0.6}
+.day-header .chevron{flex-shrink:0;width:16px;height:16px;transition:transform 0.2s}
+.day-header.open .chevron{transform:rotate(180deg)}
+
+.day-body{padding:16px 16px 14px;background:#fff;border:1.5px solid #e2e2e0;border-top:none;border-radius:0 0 14px 14px;box-shadow:0 4px 16px rgba(0,0,0,0.04);display:none}
+.day-body.open{display:block}
+
+/* INFO PILLS */
+.info-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.pill{font-size:11px;padding:3px 10px;border-radius:16px;font-weight:600;white-space:nowrap}
+.pill-hotel{background:#ecfdf5;color:#059669}
+.pill-transport{background:#f4f4f4;color:#6b7280}
+
+/* TIMELINE */
+.tl-item{position:relative;padding-left:32px;padding-bottom:22px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item:not(:last-child)::after{content:'';position:absolute;left:11px;top:20px;bottom:0;width:1.5px;background:rgba(0,0,0,0.06)}
+.tl-dot{position:absolute;left:4px;top:5px;width:16px;height:16px;border-radius:50%;opacity:0.85}
+.tl-inner{padding:8px 0}
+.tl-inner.hl{padding:12px 14px;border-radius:12px;border-left:3px solid}
+.tl-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.tl-time{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.tl-tag{font-size:10px;padding:1px 7px;border-radius:5px;font-weight:600;border:1px solid transparent;white-space:nowrap}
+.tl-title{font-size:15px;font-weight:700;margin:3px 0 5px;line-height:1.4}
+.tl-desc{font-size:13px;line-height:1.85;color:#6b7280;white-space:pre-line}
+.tl-tip{display:inline-block;margin-top:6px;font-size:11px;padding:3px 10px;border-radius:7px;background:#eff6ff;color:#2563eb;font-weight:600;border:1px solid #bfdbfe}
+
+/* NOTE */
+.note{margin-top:18px;padding:12px 14px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a}
+.note p{font-size:12px;line-height:1.7;color:#92400e}
+.note strong{font-weight:700}
+
+/* FOOTER */
+.footer{text-align:center;margin-top:32px;padding:20px 0;border-top:1px solid #e5e7eb}
+.footer p{font-size:13px;color:#9ca3af;line-height:1.6}
+
+/* RESPONSIVE */
+@media(max-width:380px){
+  .hero h1{font-size:24px}
+  .hero-route{font-size:12px}
+  .flight-card{min-width:120px;padding:8px 10px}
+  .flight-card .code{font-size:14px}
+  .day-header .emoji{font-size:24px}
+  .day-header .title{font-size:15px}
+  .tl-title{font-size:14px}
+  .tl-desc{font-size:12px}
+  .day-btn{min-width:50px;padding:6px 10px}
+  .day-btn .date{font-size:12px}
+}
+@media(min-width:768px){
+  .hero{padding:56px 24px 36px}
+  .hero h1{font-size:34px}
+  .content{padding:24px 16px 80px}
+  .day-header{padding:16px 20px}
+  .day-body{padding:20px 20px 18px}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-sub">Tohoku Trip 2026</div>
+  <h1>父母東北之旅</h1>
+  <p class="hero-route">5.24 — 5.31 ｜ 青森・弘前・奧入瀨・盛岡・角館・仙台</p>
+  <div class="flights">
+    <div class="flight-card">
+      <div class="label">去程 5/24</div>
+      <div class="code">BR122</div>
+      <div class="route">桃園 09:55 → 青森 14:25</div>
+    </div>
+    <div class="flight-card">
+      <div class="label">回程 5/31</div>
+      <div class="code">BR117</div>
+      <div class="route">仙台 16:05 → 桃園 18:55</div>
+    </div>
+  </div>
+</div>
+
+<!-- STICKY NAV -->
+<nav class="day-nav" id="dayNav">
+  <div class="day-nav-inner" id="navInner"></div>
+</nav>
+
+<!-- CONTENT -->
+<div class="content" id="content"></div>
+
+<!-- FOOTER -->
+<div class="content" style="padding-top:0">
+  <div class="footer">
+    <p style="font-size:20px;margin-bottom:6px">🧳✨</p>
+    <p>祝爸媽旅途愉快，玩得開心！<br>有問題隨時聯繫阿福 📱</p>
+  </div>
+</div>
+
+<script>
+var DAYS=[
+{date:"5/24",wd:"六",title:"抵達青森",sub:"桃園→青森機場→ReLabo",color:"#2563EB",grad:"linear-gradient(135deg,#2563EB,#3B82F6)",icon:"✈️",weather:"☁️ 14–18°C",hotel:"ReLabo Medical Spa & Stay",trans:"長榮 BR122",items:[
+{time:"07:30",title:"桃園機場報到",desc:"長榮航空第二航廈，國際線建議 2 小時前抵達。出發前確認護照效期 ≥ 6 個月。",type:"flight"},
+{time:"09:55",title:"BR122 起飛",desc:"桃園→青森，飛行約 4.5 小時。機上可休息補眠。",type:"flight"},
+{time:"14:25",title:"抵達青森機場",desc:"小型國際機場，入境+行李約 20–30 分鐘。1F 有 Family Mart。",type:"flight"},
+{time:"15:00",title:"機場巴士→青森站",desc:"JR 巴士東北連絡巴士，車程 35 分鐘，¥800。可刷 Suica/PASMO。",type:"transport",tip:"持 JR East Pass 可免費搭乘"},
+{time:"15:35",title:"入住 ReLabo Medical Spa",desc:"青森站東口大樓內直達，帶行李不需走戶外。2024 年開幕，World Luxury Spa Awards 2025 得獎。6F 蘋果溫泉、BAR THE BLUE 可眺望青森灣。",type:"hotel",hl:1},
+{time:"16:30",title:"A-Factory & ねぶたの家",desc:"步行 2 分鐘。A-Factory 試飲蘋果酒 ¥200 起，選購伴手禮。ねぶたの家展示大型燈籠（¥620），室內恆溫，約 40–60 分可逛完。",type:"explore"},
+{time:"18:00",title:"晚餐選擇",desc:"🅰️ ReLabo 餐廳：Wellness Gastronomy 法式創意料理，需預約。\n🅱️ 帆立小屋：步行 3 分鐘，釣帆立貝 ¥500/2分鐘，現釣現烤！",type:"food"},
+{time:"20:00",title:"蘋果溫泉＆早早休息",desc:"6F 天然和溫泉舒緩旅途疲勞。泡完到 BAR THE BLUE 小酌，眺望青森灣夜景。",type:"hotel"}
+],note:"5 月下旬青森氣溫 12–20°C，早晚偏涼，建議帶薄外套。"},
+
+{date:"5/25",wd:"日",title:"青森市區漫遊",sub:"美術館．海鮮丼．老咖啡廳",color:"#0891B2",grad:"linear-gradient(135deg,#0891B2,#06B6D4)",icon:"🎨",weather:"🌤️ 13–19°C",hotel:"ReLabo Medical Spa & Stay",trans:"市營巴士",items:[
+{time:"08:00",title:"ReLabo 招牌早餐",desc:"松露歐姆蛋、青森鮭魚開放三明治、Eggs Benedict。06:30–09:30 供應。",type:"food"},
+{time:"09:30",title:"巴士→青森縣立美術館",desc:"站前 6 號站牌搭市營巴士，20 分鐘，¥310。",type:"transport"},
+{time:"10:00",title:"青森縣立美術館",desc:"建築師青木淳的白色極簡建築。必看：奈良美智巨型「青森犬」（8.5m）、夏卡爾常設展。有咖啡廳。入館 ¥510，停留 1.5–2hr。",type:"explore",hl:1},
+{time:"12:30",title:"午餐：新鮮市場海鮮丼",desc:"青森站步行 5 分鐘（アウガ地下）。中落丼料比飯多！也可選刺身定食、帆立丼。Tabelog 口碑好店。",type:"food"},
+{time:"14:00",title:"青森灣散步＆善知鳥神社",desc:"海灣步道→八甲田丸紀念船（外觀拍照）→善知鳥神社（青森總鎮守）。全程平坦，約 40 分鐘。",type:"explore"},
+{time:"15:30",title:"珈琲館マロン",desc:"1966 年創業的隱藏版老咖啡廳。自家焙煎咖啡＋手工蘋果派（季節限定）。歐式古典裝潢，Tabelog 高評價。",type:"food"},
+{time:"17:00",title:"Spa / 溫泉時間",desc:"可預約 Wellness Spa（建議事先預約），或泡蘋果溫泉放鬆。",type:"hotel"},
+{time:"18:30",title:"晚餐：居酒屋「一歩」",desc:"Tabelog 高評價，站步行 8 分。必點：活イカ刺身、大間鮪魚盛合、帆立貝焼味噌。配田酒・豊盃地酒。請務必預約！",type:"food",hl:1}
+],note:"美術館巴士約 30 分一班，先確認回程時間。「一歩」請務必提前預約。"},
+
+{date:"5/26",wd:"一",title:"弘前一日遊",sub:"津軽そば．弘前城．蘋果派",color:"#DC2626",grad:"linear-gradient(135deg,#DC2626,#EF4444)",icon:"🏯",weather:"🌤️ 12–20°C",hotel:"ReLabo Medical Spa & Stay",trans:"JR 津輕線＋¥100 巴士",items:[
+{time:"09:00",title:"JR 津輕線→弘前",desc:"普通車 40–50 分（¥680）/ 特急 30 分（¥1,520）。坐左側靠窗可看岩木山。",type:"transport",tip:"普通車 ¥680，每 30–60 分一班"},
+{time:"10:00",title:"¥100 循環巴士→弘前城",desc:"站前搭「土手町循環巴士」¥100，10 分到「市役所前」。省去爬坡 20 分鐘。",type:"transport",tip:"每 10 分鐘一班"},
+{time:"10:20",title:"弘前公園＆弘前城",desc:"5 月下旬新綠時節，護城河綠蔭如隧道，遊客大減。天守閣因石垣修復已移動——難得奇景！入園免費，天守 ¥320。停留 1–1.5hr。",type:"explore",hl:1},
+{time:"12:00",title:"三忠食堂：津軽そば",desc:"創業百年，電影《津軽百年食堂》原型。用大豆粉代蕎麥粉的鬆軟麵條，搭配焼干昆布高湯。只有津輕才有！",type:"food",hl:1},
+{time:"13:30",title:"弘前洋風建築散步",desc:"舊市立圖書館（紅色洋房）、旧外國人教師館、天主教弘前教會。步行可達，慢走 30–40 分鐘。",type:"explore"},
+{time:"14:30",title:"蘋果派巡禮",desc:"① Angélique：發酵奶油派皮，人氣第一\n② CAFE BRICK：現烤蘋果造型超可愛\n③ 万茶ン：東北最古老咖啡廳\n每間吃一小塊配咖啡！",type:"food"},
+{time:"16:00",title:"虹のマート買伴手禮",desc:"站旁市場。アキモト製麵站著吃津軽そば，買「いがめんち」（炸魷魚餅）外帶。",type:"food"},
+{time:"16:30",title:"JR 返回青森",desc:"40–50 分鐘回青森站。今晚在飯店餐廳或站旁用餐。",type:"transport"}
+],note:"循環巴士全程 ¥100 很方便！蘋果派選 2–3 家就好。"},
+
+{date:"5/27",wd:"二",title:"前往奧入瀨",sub:"星野接駁車．新綠秘境．溫泉",color:"#16A34A",grad:"linear-gradient(135deg,#16A34A,#22C55E)",icon:"🌿",weather:"🌤️ 10–16°C",hotel:"星野奧入瀨溪流飯店",trans:"星野接駁車",items:[
+{time:"08:00",title:"ReLabo 早餐＆退房",desc:"最後早餐！Check-out 11:00。打包行李準備出發。",type:"hotel"},
+{time:"依接駁車",title:"星野接駁車→奧入瀨",desc:"青森站出發，車程 1.5–2hr。沿途八甲田山新綠。務必提前預約確認。",type:"transport",tip:"接駁車需提前向飯店預約！"},
+{time:"午間",title:"入住奧入瀨溪流飯店",desc:"星野集團旗下，溪流正中央。免費巡遊巴士每小時一班。大廳有岡本太郎「森の神話」大暖爐。",type:"hotel",hl:1},
+{time:"14:00",title:"溪流輕鬆漫步",desc:"新綠最佳時節！步道平坦好走，山杜鵑在溪畔綻放紅花——5 月限定風景。先走飯店附近短程路線。",type:"explore",hl:1},
+{time:"16:00",title:"露天溫泉",desc:"面對溪流的露天溫泉，泡湯聽潺潺水聲。也可參加苔蘚導覽（需預約）。",type:"hotel"},
+{time:"18:00",title:"飯店自助晚餐",desc:"青森食材西式自助餐＋蘋果甜點吧。一泊二食含在住宿中。",type:"food"},
+{time:"20:00",title:"星空觀察 / 泡溫泉",desc:"山中無光害，天氣好可觀星。夜晚溪流聲配星空。",type:"explore"}
+],note:"奧入瀨比市區低 3–5°C（約 8–15°C），穿保暖外套。飯店活動需預約。"},
+
+{date:"5/28",wd:"三",title:"奧入瀨深度遊",sub:"石ヶ戶→阿修羅之流．苔蘚聖地",color:"#15803D",grad:"linear-gradient(135deg,#15803D,#16A34A)",icon:"🍃",weather:"🌤️ 9–15°C",hotel:"星野奧入瀨溪流飯店",trans:"飯店免費巴士",items:[
+{time:"07:00",title:"自助早餐",desc:"和食西食選擇豐富。穿防滑好走的鞋準備出發。",type:"food"},
+{time:"08:00",title:"飯店巴士→石ヶ戶",desc:"免費接駁 5–10 分鐘。每小時一班，記好回程時間！有洗手間和小賣店。",type:"transport",tip:"巴士每小時一班，記好回程！"},
+{time:"08:30",title:"石ヶ戶→阿修羅之流",desc:"最經典溪流段！完全平坦，新綠苔蘚滿佈。「阿修羅之流」最知名拍照點——水流湍急如阿修羅。來回 2km，慢走 40–60 分鐘。",type:"explore",hl:1},
+{time:"09:30",title:"苔蘚觀察",desc:"奧入瀨有 300+ 種苔蘚，是「苔之聖地」。用手機放大拍攝，發現微觀奇妙世界。回石ヶ戶喝熱飲。",type:"explore"},
+{time:"10:30",title:"回飯店休息",desc:"搭巴士返回。在岡本太郎暖爐旁喝咖啡翻雜誌。",type:"transport"},
+{time:"12:00",title:"飯店午餐",desc:"飯店餐廳午餐（另計費）或石ヶ戶小食堂。",type:"food"},
+{time:"14:00",title:"選配行程",desc:"🅰️ 蔦沼（15 分）：新綠映水如鏡的秘境＋千年古湯\n🅱️ 十和田湖：子ノ口碼頭散步\n🅲️ 待飯店泡溫泉也很完美",type:"explore"},
+{time:"16:30",title:"最後一泡露天溫泉",desc:"黃昏溪流配暖湯，把握最後時光。",type:"hotel"},
+{time:"18:00",title:"第二晚自助晚餐",desc:"嘗試昨天沒吃到的菜色。甜點吧依然重點！",type:"food"}
+],note:"重點：石ヶ戶→阿修羅之流 2km 來回，平坦輕鬆。午後自由安排。"},
+
+{date:"5/29",wd:"四",title:"奧入瀨→盛岡",sub:"八戶轉車．新幹線．三大麵",color:"#7C3AED",grad:"linear-gradient(135deg,#7C3AED,#8B5CF6)",icon:"🚄",weather:"🌤️ 12–20°C",hotel:"Metropolitan 盛岡",trans:"接駁車＋東北新幹線",items:[
+{time:"08:00",title:"早餐＆退房",desc:"最後的飯店早餐！確認接駁車時間。",type:"hotel"},
+{time:"依接駁車",title:"飯店接駁→八戶站",desc:"需預約。車程 1–1.5hr。",type:"transport",tip:"接駁車需提前預約"},
+{time:"轉乘",title:"新幹線→盛岡（25 分）",desc:"はやぶさ號僅 25 分鐘！¥3,210。班次多不需緊張。",type:"transport",tip:"はやぶさ 25 分鐘，¥3,210"},
+{time:"午後",title:"入住 Metropolitan 盛岡",desc:"與盛岡站直結！地下通道步行 1 分鐘，帶行李零負擔。",type:"hotel"},
+{time:"14:00",title:"🍜 盛岡冷麵：大同苑",desc:"三大麵① 站ビルフェザン內，不用走遠。牛骨湯底甘甜＋彈牙麵條＋自製泡菜。選「別辛」先嚐原味。季節水果是特色！",type:"food",hl:1},
+{time:"15:30",title:"盛岡城跡＆石割櫻",desc:"步行 15 分或巴士 5 分。城址公園石牆＋綠蔭。旁邊 360 歲「石割櫻」——巨石中生長的生命力。",type:"explore"},
+{time:"18:00",title:"🍜 白龍じゃじゃ麵",desc:"三大麵② 站ビル內！平打麵＋秘傳肉味噌，加薑蒜辣油拌勻。剩 1/5 打蛋叫「ちーたんたん」→蛋花湯——靈魂所在！",type:"food",hl:1}
+],note:"移動日但新幹線只 25 分。三大麵都在站ビル，零步行距離！"},
+
+{date:"5/30",wd:"五",title:"角館一日遊",sub:"武家屋敷．稻庭烏龍．抱返溪谷",color:"#DB2777",grad:"linear-gradient(135deg,#DB2777,#EC4899)",icon:"🎋",weather:"🌤️ 13–21°C",hotel:"Metropolitan 盛岡",trans:"秋田新幹線＋よぶのる",items:[
+{time:"09:00",title:"秋田新幹線→角館",desc:"こまち號 40–45 分，¥3,100。車窗從城市漸變田園。",type:"transport",tip:"秋田新幹線 40 分鐘，¥3,100"},
+{time:"09:45",title:"角館站→武家屋敷",desc:"步行 15–20 分。搭「よぶのる角館」¥300/次，1 日券 ¥800，App 預約 3 分到。",type:"transport",tip:"よぶのる 1 日券 ¥800"},
+{time:"10:00",title:"武家屋敷通り",desc:"新綠枝垂櫻映黑板塀，遊客比花季少很多。推薦青柳家（¥500）或石黑家。慢走 40–60 分鐘。",type:"explore",hl:1},
+{time:"11:00",title:"安藤醸造＆樺細工",desc:"試吃味噌醬油、參觀煉瓦蔵。「しろだし」超人氣伴手禮。山櫻皮工藝展也值得看。",type:"explore"},
+{time:"12:00",title:"料亭稲穂：角館懐石",desc:"¥2,420 嚐到：きりたんぽ鍋＋稻庭烏龍＋比內地雞。綠意入口超有氣氛。",type:"food",hl:1},
+{time:"13:30",title:"なると餅＋プリン亭",desc:"角館名物糯米和菓子＋秋田布丁專賣，邊走邊吃。",type:"food"},
+{time:"14:00",title:"選配：抱返溪谷",desc:"搭よぶのる 15 分。翡翠綠渓流＋赤色吊橋，新綠如仙境。步道平緩，回顧瀑布來回 1hr。累了就留角館喝茶。",type:"explore"},
+{time:"16:00",title:"新幹線返回盛岡",desc:"こまち號 40 分，地下通道回飯店。",type:"transport"},
+{time:"18:30",title:"🍜 ぴょんぴょん舎 冷麵",desc:"三大麵③ 完成！站前 5 分。燒肉＋冷麵套餐。泡菜＋水果＋牛骨湯底絕配。",type:"food",hl:1}
+],note:"よぶのる可輕鬆往返各景點。抱返溪谷視體力決定。"},
+
+{date:"5/31",wd:"六",title:"回家",sub:"仙台牛舌．伴手禮．搭機返台",color:"#6B7280",grad:"linear-gradient(135deg,#4B5563,#6B7280)",icon:"🛫",weather:"🌤️ 15–22°C",hotel:"—",trans:"新幹線＋機場Access線",items:[
+{time:"08:00",title:"最後日本早餐",desc:"Metropolitan 早餐。寄放行李後站內逛逛。",type:"hotel"},
+{time:"09:30",title:"福田パン（選配）",desc:"盛岡靈魂食物！50+ 種餡料コッペパン。推薦あんバター。巴士 10 分，排隊快，帶上新幹線吃。",type:"food"},
+{time:"10:30",title:"新幹線→仙台",desc:"はやぶさ 35–45 分，¥6,780。",type:"transport",tip:"務必 12:00 前到仙台站"},
+{time:"11:30",title:"仙台牛舌＆伴手禮",desc:"3F 牛たん通り坐下吃定食，或 1F 買便當（¥1,200–1,800）。萩の月＋ずんだシェイク必買！",type:"food",hl:1},
+{time:"13:00",title:"Access 線→仙台機場",desc:"直達 25 分鐘，¥660。每 15–20 分一班。",type:"transport",tip:"25 分鐘直達，¥660"},
+{time:"13:30",title:"辦理登機",desc:"BR117 16:05 起飛，國際線 2hr 前報到。有免稅店。",type:"flight"},
+{time:"16:05",title:"BR117 起飛",desc:"仙台→桃園，約 3hr 50min。",type:"flight"},
+{time:"18:55",title:"抵達桃園！🎉",desc:"平安到家，東北之旅圓滿結束！",type:"flight"}
+],note:"趕飛機日！13:00 前離開仙台站。牛舌便當 13:00 前買。"}
+];
+
+var TYPES={
+  flight:{label:"航班",color:"#2563EB",bg:"#EFF6FF"},
+  transport:{label:"交通",color:"#6B7280",bg:"#F4F4F4"},
+  hotel:{label:"住宿",color:"#059669",bg:"#ECFDF5"},
+  food:{label:"美食",color:"#DC2626",bg:"#FEF2F2"},
+  explore:{label:"景點",color:"#7C3AED",bg:"#F5F3FF"}
+};
+var ICONS={flight:"✈️",transport:"🚃",hotel:"🏨",food:"🍽️",explore:"📍"};
+
+var openIdx=0;
+
+function render(){
+  // Nav
+  var nav=document.getElementById('navInner');
+  nav.innerHTML='';
+  DAYS.forEach(function(d,i){
+    var b=document.createElement('button');
+    b.className='day-btn'+(openIdx===i?' active':'');
+    if(openIdx===i) b.style.background=d.grad;
+    b.innerHTML='<span class="icon">'+d.icon+'</span><span class="date">'+d.date+'</span><span class="wd">'+d.wd+'</span>';
+    b.onclick=function(){openIdx=i;render();setTimeout(function(){document.getElementById('day-'+i).scrollIntoView({behavior:'smooth',block:'start'})},60)};
+    nav.appendChild(b);
+  });
+
+  // Content
+  var c=document.getElementById('content');
+  c.innerHTML='';
+  DAYS.forEach(function(d,i){
+    var card=document.createElement('div');
+    card.className='day-card';
+    card.id='day-'+i;
+
+    var isOpen=openIdx===i;
+
+    // Header
+    var hdr=document.createElement('div');
+    hdr.className='day-header'+(isOpen?' open':'');
+    if(isOpen) hdr.style.background=d.grad;
+    var metaColor=isOpen?'rgba(255,255,255,0.65)':'#9CA3AF';
+    var titleColor=isOpen?'#fff':'#111827';
+    hdr.innerHTML='<span class="emoji">'+d.icon+'</span>'+
+      '<div class="info">'+
+        '<div class="meta" style="color:'+metaColor+'"><span>'+d.date+'（'+d.wd+'）</span><span class="weather">'+d.weather+'</span></div>'+
+        '<div class="title" style="color:'+titleColor+'">'+d.title+'</div>'+
+        '<div class="sub" style="color:'+metaColor+'">'+d.sub+'</div>'+
+      '</div>'+
+      '<svg class="chevron" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="'+(isOpen?'rgba(255,255,255,0.5)':'#D1D5DB')+'" stroke-width="2" stroke-linecap="round"/></svg>';
+    hdr.onclick=function(){openIdx=(openIdx===i?-1:i);render();if(openIdx===i)setTimeout(function(){document.getElementById('day-'+i).scrollIntoView({behavior:'smooth',block:'start'})},60)};
+    card.appendChild(hdr);
+
+    // Body
+    if(isOpen){
+      var body=document.createElement('div');
+      body.className='day-body open';
+
+      // Pills
+      var pills='<div class="info-pills">';
+      if(d.hotel!=='—') pills+='<span class="pill pill-hotel">🏨 '+d.hotel+'</span>';
+      pills+='<span class="pill pill-transport">🚃 '+d.trans+'</span></div>';
+      body.innerHTML=pills;
+
+      // Timeline items
+      d.items.forEach(function(item,j){
+        var t=TYPES[item.type];
+        var isLast=j===d.items.length-1;
+        var el=document.createElement('div');
+        el.className='tl-item';
+        var inner='<div class="tl-dot" style="background:'+t.color+'"></div>';
+        var cls='tl-inner'+(item.hl?' hl':'');
+        var sty=item.hl?'background:'+t.bg+';border-color:'+t.color:'';
+        inner+='<div class="'+cls+'" style="'+sty+'">';
+        inner+='<div class="tl-top"><span class="tl-time" style="color:'+t.color+'">'+item.time+'</span>';
+        inner+='<span class="tl-tag" style="background:'+t.bg+';color:'+t.color+';border-color:'+t.color+'22">'+ICONS[item.type]+' '+t.label+'</span></div>';
+        inner+='<div class="tl-title">'+item.title+'</div>';
+        inner+='<div class="tl-desc">'+item.desc.replace(/\n/g,'<br>')+'</div>';
+        if(item.tip) inner+='<div class="tl-tip">💡 '+item.tip+'</div>';
+        inner+='</div>';
+        el.innerHTML=inner;
+        body.appendChild(el);
+      });
+
+      // Note
+      if(d.note){
+        var note=document.createElement('div');
+        note.className='note';
+        note.innerHTML='<p><strong>⚠️ 小提醒：</strong>'+d.note+'</p>';
+        body.appendChild(note);
+      }
+
+      card.appendChild(body);
+    }
+
+    c.appendChild(card);
+  });
+}
+
+render();
+
+// Auto-scroll nav to active button
+function scrollNavToActive(){
+  var nav=document.getElementById('dayNav');
+  var active=nav.querySelector('.day-btn.active');
+  if(active){active.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}
+}
+setTimeout(scrollNavToActive,100);
+</script>
+</body>
+</html>
